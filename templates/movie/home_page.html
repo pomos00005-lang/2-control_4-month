@@ -1,0 +1,52 @@
+{% load static %}
+{% include '../header.html' %}
+<link rel="stylesheet" href="{% static 'styles/style.css' %}">
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список продуктов</title>
+    </head>
+<body>
+
+<div class="container">
+
+    <h1 class="page-title">Список фильмов</h1>
+
+     <!-- Простое поле поиска -->
+    <form method="GET" action="{% url 'search' %}" style="margin: 20px 0;">
+        <input 
+            type="text" 
+            name="s" 
+            placeholder="Поиск..." 
+            style="padding: 10px; width: 300px;"
+        >
+        <button type="submit" style="padding: 10px 20px;">
+            Найти
+        </button>
+    </form>
+    <!-- Конец поля поиска -->
+
+    <ul class="product-list">
+        {% for i in movie_list %}
+        <li class="product-card">
+
+            <div class="product-content">
+                <h3 class="product-title">Фильм: {{ i.name }}</h3>
+
+                <data class="product-date">{{ i.created_at }}</data>
+
+                <a href="{% url 'movie_detail' i.id %}" class="btn">
+                    Подробнее
+                </a>
+            </div>
+
+        </li>
+        {% endfor %}
+    </ul>
+
+</div>
+{% include '../footer.html' %}
+</body>
+</html>

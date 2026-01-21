@@ -1,0 +1,27 @@
+{% load static %}
+{% include '../header.html' %}
+<link rel="stylesheet" href="{% static 'styles/style.css' %}">
+
+
+<div class="form-wrapper">
+    <h2 class="form-title">Авторизация</h2>
+
+    <form method="post" enctype="multipart/form-data" class="product-form">
+        {% csrf_token %}
+
+        <div class="form-fields">
+            {{ form.as_p }}
+        </div>
+
+        <div class="form-buttons">
+            <button class="btn btn-reset" id="register-btn"><a href="/register/">Регистрация</a></button>
+            <button type="submit" class="btn btn-submit">Вход</button>
+            
+        </div>
+    </form>
+</div>
+
+
+
+
+{% include '../footer.html' %}

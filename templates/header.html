@@ -1,0 +1,33 @@
+<nav class="navbar">
+    <div class="nav-container">
+        
+        <!-- Меню -->
+        <ul class="nav-menu">
+            <li  class="nav-item">
+                <a href="{% url 'home_page' %}"  class="nav-link">Главная</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'genre_list' %}" class="nav-link">Жанры</a>
+            </li>
+
+
+            <!-- BASKET с выпадающим меню -->
+            <li class="nav-item dropdown">
+                <a href="#" class="nav-link">CINEMA</a>
+            
+                <ul class="dropdown-menu">
+                    <li><a href="{% url 'add_movie' %}">Добавить фильм</a></li>
+                    <li><a href="{% url 'movie_list' %}">Список фильмов</a></li>
+                </ul>
+            </li>
+            
+
+            <li class="nav-item">
+                <a href="/admin/" id="admin" class="nav-link">Админ панель</a>
+            </li>
+
+        </ul>
+
+    </div>
+</nav>

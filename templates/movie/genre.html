@@ -1,0 +1,35 @@
+{% load static %}
+{% include '../header.html' %}
+<link rel="stylesheet" href="{% static 'styles/style.css' %}">
+
+<main class="container">
+
+    <!-- Detail -->
+    <section class="news-detail">
+        <h1 class="news-title">Категория : {{ genre.name }}</h1>
+    </section>
+
+    <!-- Products -->
+    <section class="comments">
+
+        {% if genre.genre_mavie.all %}
+            <ul class="comments-list">
+                {% for i in genre.genre_mavie.all %}
+                    <li class="comment-item">
+                        <h3>{{ i.name }}</h3>
+
+                    </li>
+                    <li>{{ i.description }}</li>
+                    <li>{{ i.marks }}</li>
+                    <li>{{ i.genre_movie }}</li>
+
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="no-comments">Нет фильмов</p>
+        {% endif %}
+    </section>
+
+</main>
+{% load static %}
+{% include '../footer.html' %}

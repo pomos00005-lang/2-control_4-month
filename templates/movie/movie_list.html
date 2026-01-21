@@ -1,0 +1,46 @@
+{% load static %}
+{% include '../header.html' %}
+<link rel="stylesheet" href="{% static 'styles/style.css' %}">
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список фильмов</title>
+    </head>
+<body>
+
+<div class="container">
+
+    <h1 class="page-title">Список фильмов</h1>
+
+    <ul class="product-list">
+        {% for i in movie_list %}
+        <li class="product-card">
+
+            <div class="product-content">
+                <h3 class="product-title">{{ i.name }}</h3>
+                <ul class="info-list">
+                    <li><strong>Описание:</strong> {{ i.description }}</li>
+                    <li><strong>Оценка:</strong> {{ i.marks }}</li>
+                    <li><strong>Жанр:</strong> {{ i.genre_movie }}</li>
+                </ul>
+
+                <data class="product-date">{{ i.data }}</data>
+                
+                <a href="/update_movie/{{i.id}}/update/" class="btn">
+                    Изменить фильм
+                </a>
+                <a href="/delete_movie/{{i.id}}/delete/" class="btn">
+                    Удалить фильм
+                </a>
+            </div>
+
+        </li>
+        {% endfor %}
+    </ul>
+
+</div>
+{% include '../footer.html' %}
+</body>
+</html>
